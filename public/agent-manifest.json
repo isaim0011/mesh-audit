@@ -1,0 +1,36 @@
+{
+  "spec_version": "oaw-mvp-1.0",
+  "brand": {
+    "name": "MeshAudit",
+    "organization": "MeshAudit Open Web Initiative",
+    "description": "Open Agentic Web compliance inspector, Neuro SAN DAG analyzer, and browser-native peer handshake runtime.",
+    "jurisdiction": "GLOBAL",
+    "homepage": "https://isaim0011.github.io/mesh-audit/"
+  },
+  "llm_router": {
+    "mode": "byok",
+    "supported_providers": ["openai", "gemini", "openrouter", "local-deterministic"],
+    "browser_execution": true,
+    "telemetry": "none"
+  },
+  "peer_policy": {
+    "default_action": "deny",
+    "require_https": true,
+    "require_manifest_verification": true,
+    "max_hop_depth": 3
+  },
+  "allowed_peers": [
+    "https://isaim0011.github.io",
+    "https://nanda.media.mit.edu",
+    "https://cognizant.com"
+  ],
+  "networks": [
+    {
+      "id": "audit-council",
+      "name": "OAW Compliance Audit Council",
+      "front_man": "orchestrator",
+      "config_path": "./networks/audit-council.network.json",
+      "protocols": ["oaw-mvp-1.0", "webmcp-1.0"]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "network_id": "audit-council",
+  "version": "1.0.0",
+  "front_man": "orchestrator",
+  "description": "Multi-agent directed acyclic graph that audits Open Agentic Websites for manifest validity, peer security policies, and WebMCP tool readiness.",
+  "agents": [
+    {
+      "id": "orchestrator",
+      "role": "Front-Man Coordinator",
+      "instructions": "Receives a target URL or manifest payload, dispatches parallel inspections to schema, security, and topology specialists, and synthesizes a compliance verdict.",
+      "tools": ["fetch_manifest", "emit_report"],
+      "delegates_to": ["schema_inspector", "policy_guardian", "dag_verifier"]
+    },
+    {
+      "id": "schema_inspector",
+      "role": "Manifest & BYOK Validator",
+      "instructions": "Verifies spec_version, brand metadata, networks[], front_man references, and BYOK llm_router fields.",
+      "tools": ["validate_json_schema"],
+      "delegates_to": []
+    },
+    {
+      "id": "policy_guardian",
+      "role": "Peer Security & CORS Auditor",
+      "instructions": "Audits peer_policy guardrails, HTTPS enforcement, wildcard origin exposure, and max_hop_depth bounds.",
+      "tools": ["check_peer_policy"],
+      "delegates_to": []
+    },
+    {
+      "id": "dag_verifier",
+      "role": "Neuro SAN Topology Analyzer",
+      "instructions": "Detects delegation cycles, unreachable orphan agents, and missing front_man roots in declarative .network.json graphs.",
+      "tools": ["detect_cycles", "check_reachability"],
+      "delegates_to": []
+    }
+  ]
+}
